@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block moj-naslov %}ABC Company{% endblock %}
+
+{% block css-filovi %}
+<link rel="stylesheet" href="{% static 'glavna_stranica/css/style.css' %}">
+{% endblock %}
+
+{% block js-filovi %}
+<script src="{% static 'glavna_stranica/js/script.js' %}" defer></script>
+{% endblock %}
+
+{% block page-content %}
+<main id="main">
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-copy reveal">
+                <p class="eyebrow">Custom software development</p>
+                <h1>Services built around your business, not the other way around.</h1>
+                <p class="hero-text">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Minus dolor quod repellat
+                    aliquid quos, maiores doloribus atque nulla, velit a id ipsam inventore quibusdam. Recusandae?</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#services">Explore services</a>
+                    <a class="btn btn-secondary" href="#contact">Book a call</a>
+                </div>
+            </div>
+
+            <div class="hero-card reveal reveal-delay-1">
+                <div class="hero-panel">
+                    <div class="panel-top">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <div class="panel-content">
+                        <div class="metric-block">
+                            <span class="metric-label">Focus</span>
+                            <strong>Business-first software</strong>
+                        </div>
+                        <div class="mini-grid">
+                            <article>
+                                <span>Discovery</span>
+                                <strong>Workshops</strong>
+                            </article>
+                            <article>
+                                <span>Build</span>
+                                <strong>Web apps</strong>
+                            </article>
+                            <article>
+                                <span>Support</span>
+                                <strong>Maintenance</strong>
+                            </article>
+                            <article>
+                                <span>Scale</span>
+                                <strong>Cloud & API</strong>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="intro section">
+        <div class="container intro-grid reveal">
+            <p class="section-tag">Overview</p>
+            <div>
+                <h2>Practical services for growing teams.</h2>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Maxime illo unde numquam consequuntur sunt
+                    autem
+                    vitae perferendis ullam, aspernatur, aliquam facere nihil nobis vel ea! Animi, vel a cum libero
+                    molestias
+                    modi itaque eaque ex doloribus tempora eum accusantium earum reprehenderit nobis officiis sunt nam
+                    perferendis debitis odio ipsa consequatur possimus. Labore, natus! Maxime nihil voluptatum
+                    distinctio
+                    ducimus laborum illum!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services section" id="services">
+        <div class="container">
+            <div class="section-head reveal">
+                <p class="section-tag">Services</p>
+                <h2>What this page highlights</h2>
+            </div>
+            <div class="cards-grid">
+                <article class="service-card reveal">
+                    <div class="icon-box">01</div>
+                    <h3>Custom software development</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing.
+                    </p>
+                </article>
+                <article class="service-card reveal reveal-delay-1">
+                    <div class="icon-box">02</div>
+                    <h3>System integration</h3>
+                    <p>Povezivanje postojećih alata, baza i servisa kako bi podaci i procesi radili kao jedinstven
+                        sustav.</p>
+                </article>
+                <article class="service-card reveal reveal-delay-2">
+                    <div class="icon-box">03</div>
+                    <h3>Cloud and infrastructure</h3>
+                    <p>Postavljanje stabilne tehničke osnove za aplikacije koje trebaju sigurnost, skaliranje i pouzdanu
+                        isporuku.</p>
+                </article>
+                <article class="service-card reveal">
+                    <div class="icon-box">04</div>
+                    <h3>Support and maintenance</h3>
+                    <p>Kontinuirana podrška nakon isporuke, ispravci, nadogradnje i praćenje rada ključnih dijelova
+                        sustava.</p>
+                </article>
+                <article class="service-card reveal reveal-delay-1">
+                    <div class="icon-box">05</div>
+                    <h3>Consulting</h3>
+                    <p>Strateško savjetovanje za odabir tehnologije, procjenu prioriteta i planiranje digitalnih koraka.
+                    </p>
+                </article>
+                <article class="service-card reveal reveal-delay-2">
+                    <div class="icon-box">06</div>
+                    <h3>UX and workflow design</h3>
+                    <p>Oblikovanje jednostavnog korisničkog iskustva i radnih tokova koji pomažu timovima da rade brže i
+                        jasnije.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="process section alt" id="process">
+        <div class="container">
+            <div class="section-head reveal">
+                <p class="section-tag">Process</p>
+                <h2>How a collaboration usually flows</h2>
+            </div>
+            <div class="timeline">
+                <article class="timeline-item reveal">
+                    <span class="timeline-step">01</span>
+                    <div>
+                        <h3>Discovery</h3>
+                        <p>Prikupljanje zahtjeva, analiza problema i definiranje prioriteta prije početka razvoja.</p>
+                    </div>
+                </article>
+                <article class="timeline-item reveal reveal-delay-1">
+                    <span class="timeline-step">02</span>
+                    <div>
+                        <h3>Solution design</h3>
+                        <p>Dogovor arhitekture, korisničkih tokova i opsega funkcionalnosti koje donose najveću
+                            vrijednost.</p>
+                    </div>
+                </article>
+                <article class="timeline-item reveal reveal-delay-2">
+                    <span class="timeline-step">03</span>
+                    <div>
+                        <h3>Implementation</h3>
+                        <p>Razvoj, testiranje i iteracije kroz jasne faze isporuke i redovitu komunikaciju.</p>
+                    </div>
+                </article>
+                <article class="timeline-item reveal">
+                    <span class="timeline-step">04</span>
+                    <div>
+                        <h3>Support</h3>
+                        <p>Praćenje rada rješenja nakon lansiranja i planiranje daljnjih poboljšanja.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits section" id="benefits">
+        <div class="container benefits-grid">
+            <div class="benefits-copy reveal">
+                <p class="section-tag">Benefits</p>
+                <h2>Why this layout works well for learning</h2>
+                <ul class="benefits-list">
+                    <li>Jasno odvojene sekcije s vlastitim grid i flex obrascima.</li>
+                    <li>Primjer responzivnog headera i mobilnog menija bez frameworka.</li>
+                    <li>Jednostavne scroll animacije i aktivni stateovi gumba u čistom JavaScriptu.</li>
+                    <li>Struktura pogodna za daljnje proširenje vlastitim sadržajem.</li>
+                </ul>
+            </div>
+            <div class="stats-card reveal reveal-delay-1">
+                <div class="stat-row">
+                    <span>HTML</span>
+                    <strong>Semantic</strong>
+                </div>
+                <div class="stat-row">
+                    <span>CSS</span>
+                    <strong>Responsive</strong>
+                </div>
+                <div class="stat-row">
+                    <span>JS</span>
+                    <strong>Interactive</strong>
+                </div>
+                <div class="stat-row">
+                    <span>Learning focus</span>
+                    <strong>Clean structure</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact section alt" id="contact">
+        <div class="container contact-box reveal">
+            <div>
+                <p class="section-tag">Contact</p>
+                <h2>Ready to adapt this template further?</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim fugit omnis possimus temporibus
+                    assumenda,
+                    eveniet voluptatibus?</p>
+            </div>
+            <form class="contact-form" onsubmit="return false;">
+                <label>
+                    <span>Name</span>
+                    <input type="text" placeholder="Your name" />
+                </label>
+                <label>
+                    <span>Email</span>
+                    <input type="email" placeholder="you@example.com" />
+                </label>
+                <label>
+                    <span>Message</span>
+                    <textarea rows="4" placeholder="Tell us about your project"></textarea>
+                </label>
+                <button class="btn btn-primary" type="submit">Send inquiry</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+{% endblock %}

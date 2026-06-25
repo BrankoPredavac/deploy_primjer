@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block moj-naslov %}Hvala na feedbacku{% endblock %}
+
+{% block css-filovi %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+<link rel="stylesheet" href="{% static 'feedback/css/one_review.css' %}">
+{% endblock %}
+
+{% block js-filovi %}
+<script src="{% static 'feedback/js/one_review.js' %}" defer></script>
+{% endblock %}
+
+{% block page-content %}
+<div class="feedback-detail">
+    <h1>{{ feedback.name|title }}</h1>
+    <div class="review-card-rating">
+        <div class="stars" aria-label="Odabir ocjene"></div>
+        <span class="rating-value-small">{{ feedback.rating }}</span>
+    </div>
+    <p>Kreirano: {{ feedback.created_at|date:"d. M. Y, H:i" }}</p>
+
+    {% if feedback.updated_at %}
+    <p>Updated: {{ feedback.updated_at|date:"d. M. Y, H:i" }}</p>
+    {% endif %}
+
+    {% if feedback.comment %}
+    <p><strong>Comment:</strong> {{ feedback.comment }}</p>
+    {% endif %}
+
+    {% if feedback.loved_most %}
+    <p><strong>Loved most:</strong> {{ feedback.loved_most }}</p>
+    {% endif %}
+
+    <p>Slug: {{ feedback.slug }}</p>
+    <p>Created: {{ feedback.created_at }}</p>
+
+    {% if feedback.attachments.all %}
+    <div class="attachments">
+        <h2>Attachments</h2>
+        {% for attachment in feedback.attachments.all %}
+        <p><a href="{{ attachment.file.url }}">{{ attachment.file.name }}</a></p>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block moj-naslov %}Moja stranica{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dark_toggle.css' %}">
+    <script src="{% static 'js/dark_toggle.js' %}" defer></script>
+    {% block css-filovi %}{% endblock %}
+    {% block js-filovi %}{% endblock %}
+
+</head>
+
+<body>
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <a href="{% url 'home' %}#main" class="brand" aria-label="ABC početna">
+                <img class="brand-mark" aria-hidden="true" src="{% static 'icons/logo.svg' %}" alt="Company logo"
+                    aria-hidden="true">
+                <span class="brand-text">ABC</span>
+            </a>
+
+            <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Otvori navigaciju">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-and-theme">
+                <nav class="site-nav" id="site-nav" aria-label="Glavna navigacija">
+                    <a href="{% url 'home' %}#services">Services</a>
+                    <a href="{% url 'home' %}#process">Process</a>
+                    <a href="{% url 'home' %}#benefits">Benefits</a>
+                    <a href="{% url 'home' %}#contact">Contact</a>
+                    <a href="{% url 'feedback_form' %}">Rate Us</a>
+                    <a href="{% url 'all_reviews' %}">Testimonials</a>
+                </nav>
+                <button class="theme-toggle" id="theme-toggle" type="button" data-mode="auto"
+                    aria-label="Tema prati sustav" title="Tema prati sustav">
+                    <img class="icon icon-auto" src="{% static 'icons/theme-auto_bigger.svg' %}" alt=""
+                        aria-hidden="true">
+                    <img class="icon icon-sun" src="{% static 'icons/theme-sun_bigger.svg' %}" alt=""
+                        aria-hidden="true">
+                    <img class="icon icon-moon" src="{% static 'icons/theme-moon_bigger.svg' %}" alt=""
+                        aria-hidden="true">
+                </button>
+            </div>
+        </div>
+    </header>
+
+    {% block page-content %}{% endblock %}
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="{% url 'home' %}#main" class="brand footer-brand" aria-label="ABC početna">
+                    <img class="brand-mark" aria-hidden="true" src="{% static 'icons/logo.svg' %}" alt="Company logo"
+                        aria-hidden="true">
+                    <span class="brand-text">ABC</span>
+                </a>
+
+                <p class="footer-title">About us</p>
+                <p class="footer-description">
+                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolorem voluptatem quaerat deleniti
+                    similique,
+                    numquam voluptate.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <p class="footer-title">Services</p>
+                <a href="{% url 'home' %}#services">Custom Software</a>
+                <a href="{% url 'home' %}#services">System Integration</a>
+                <a href="{% url 'home' %}#services">Cloud Solutions</a>
+                <a href="{% url 'home' %}#services">Support & Maintenance</a>
+            </div>
+
+            <div class="footer-links">
+                <p class="footer-title">Company</p>
+                <a href="{% url 'home' %}#process">Our Process</a>
+                <a href="{% url 'home' %}#benefits">Why Choose Us</a>
+                <a href="{% url 'home' %}#contact">Contact</a>
+                <a href="{% url 'home' %}#main">Back to top</a>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© 2026 ABC-inspired educational template.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

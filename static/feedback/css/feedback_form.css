@@ -1,0 +1,241 @@
+Popravio sam boje tako da koristi varijable iz :root (drugi CSS koji ste dali). Glavne promjene:
+
+Element	Staro (prvi root)	Novo (drugi root)
+--surface	Nije bilo	#ffffff (dodano u card)
+--bg	#f2fbfa	#f5f7fb
+--primary	#272a55	#0b63ce
+--primary-dark	#545090	#084b9b
+--accent	#f6c85f	#dfeeff
+--muted	#6793db	#5e7085
+--border	#f3f729	#d9e2ee (kao --line)
+--text	#222033	#102033
+css
+:root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-alt: #eef3fb;
+    --text: #102033;
+    --muted: #5e7085;
+    --line: #d9e2ee;
+    --primary: #0b63ce;
+    --primary-dark: #084b9b;
+    --accent: #dfeeff;
+    --shadow: 0 20px 60px rgba(16, 32, 51, 0.08);
+    --radius: 24px;
+    --radius-sm: 16px;
+    --container: min(1420px, calc(100% - 2rem));
+    --header-text: #696969;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    background: var(--bg);
+}
+
+.card {
+    width: 100%;
+    max-width: 760px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    backdrop-filter: blur(8px);
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    color: var(--primary-dark);
+}
+
+.subtitle {
+    margin: 0 0 28px;
+    color: var(--muted);
+}
+
+.grid {
+    display: grid;
+    gap: 18px;
+}
+
+.field label,
+.section-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.required {
+    color: var(--primary);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    background: var(--surface-alt);
+    color: var(--text);
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(11, 99, 206, 0.12);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.error-input {
+    border-color: var(--primary) !important;
+    background: var(--surface-alt) !important;
+}
+
+.error-text {
+    margin-top: 7px;
+    color: var(--primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.stars-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+}
+
+.stars {
+    display: inline-flex;
+    gap: 2px;
+    user-select: none;
+    flex-wrap: wrap;
+}
+
+.star {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.star::before {
+    content: '☆';
+    position: absolute;
+    inset: 0;
+    font-size: 38px;
+    line-height: 38px;
+    color: var(--muted);
+}
+
+.star-fill {
+    position: absolute;
+    inset: 0;
+    width: 0%;
+    overflow: hidden;
+}
+
+.star-fill::before {
+    content: '★';
+    position: absolute;
+    inset: 0;
+    font-size: 38px;
+    line-height: 38px;
+    color: var(--primary);
+    text-shadow: 0 2px 10px rgba(11, 99, 206, 0.45);
+}
+
+.rating-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.rating-pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.conditional {
+    margin-top: 8px;
+    padding: 18px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-alt);
+    border: 1px dashed var(--line);
+}
+
+.hidden {
+    display: none;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 6px;
+}
+
+.submit-btn {
+    margin-top: 10px;
+    border: none;
+    border-radius: 999px;
+    padding: 15px 24px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(11, 99, 206, 0.22);
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, #0a5bb9 0%, #07428a 100%);
+}
+
+.flower {
+    font-size: 1.2rem;
+    margin-right: 8px;
+}
+
+@media (max-width: 640px) {
+    .card {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .star {
+        width: 34px;
+        height: 34px;
+    }
+
+    .star::before,
+    .star-fill::before {
+        font-size: 34px;
+        line-height: 34px;
+    }
+}

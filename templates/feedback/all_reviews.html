@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block moj-naslov %}Hvala na feedbacku{% endblock %}
+
+
+{% block css-filovi %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+<link rel="stylesheet" href="{% static 'feedback/css/all_reviews.css' %}">
+{% endblock %}
+
+
+{% block js-filovi %}
+<script src="{% static 'feedback/js/all_reviews.js' %}" defer></script>
+{% endblock %}
+
+{% block page-content %}
+<section class="reviews-section">
+    <div class="container reviews-container">
+        <h1 class="reviews-title">Svi komentari</h1>
+
+
+        <div class="reviews-layout">
+            <!-- Sidebar -->
+            <aside class="reviews-sidebar">
+                <h2 class="sidebar-title">Filtriranje</h2>
+
+
+                <form class="filter-form" action="{% url 'all_reviews' %}" method="get">
+                    <label class="filter-label">Minimalan broj zvjezdica</label>
+                    <select name="min_rating" class="filter-select">
+                        <option value="">-- Sve --</option>
+                        <option value="5.0">5.0</option>
+                        <option value="4.5">4.5+</option>
+                        <option value="4.0">4.0+</option>
+                        <option value="3.5">3.5+</option>
+                        <option value="3.0">3.0+</option>
+                        <option value="2.5">2.5+</option>
+                        <option value="2.0">2.0+</option>
+                        <option value="1.5">1.5+</option>
+                        <option value="1.0">1.0+</option>
+                        <option value="0.5">0.5+</option>
+                    </select>
+
+                    <div class="filter-info">
+                        <span>{{ reviews.count }}</span> review-a
+                    </div>
+
+                    <button type="submit" class="filter-btn">Filtriraj</button>
+                </form>
+
+
+                {% if min_rating %}
+                <a href="{% url 'all_reviews' %}" class="clear-filter">
+                    ✕ Ukloni filtriranje
+                </a>
+                {% endif %}
+            </aside>
+
+
+            <!-- Reviews grid -->
+            <div class="reviews-grid" id="reviews-grid">
+                {% if reviews %}
+                {% for review in reviews %}
+                <a href="{% url 'feedback_by_slug' slug=review.slug %}">
+                    <article class="review-card" data-rating="{{ review.rating }}" data-slug="{{ review.slug }}"
+                        data-name="{{ review.name }}" data-rating-value="{{ review.rating }}"
+                        data-comment="{{ review.comment }}" data-loved="{{ review.loved_most }}"
+                        data-date="{{ review.created_at|date:'d. M. Y' }}">
+                        <div class="review-card-header">
+                            <div class="review-card-title">
+                                {{ review.name }}
+                            </div>
+                            <div class="review-card-rating">
+                                <div class="stars" aria-label="Odabir ocjene"></div>
+                                <span class="rating-value-small">{{ review.rating }}</span>
+                            </div>
+                        </div>
+
+
+                        {% if review.comment %}
+                        <p class="review-card-comment">
+                            {{ review.comment|truncatewords:20 }}
+                            {% if review.comment|length > 20 %}
+                            … <span class="read-more-link">čitaj više</span>
+                            {% endif %}
+                        </p>
+                        {% elif review.loved_most %}
+                        <p class="review-card-comment">
+                            {{ review.loved_most|truncatewords:20 }}
+                            {% if review.loved_most|length > 20 %}
+                            … <span class="read-more-link">čitaj više</span>
+                            {% endif %}
+                        </p>
+                        {% endif %}
+
+
+                        <div class="review-card-meta">
+                            <span class="review-card-date">{{ review.created_at|date:"d. M. Y" }}</span>
+                        </div>
+                    </article>
+                </a>
+
+                {% endfor %}
+                {% else %}
+                <p class="no-reviews">Nema komentara koji zadovoljavaju filtriranje.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<script>
+
+</script>
+{% endblock %}

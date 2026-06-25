@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block moj-naslov %}Hvala na feedbacku{% endblock %}
+
+{% block css-filovi %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+<link rel="stylesheet" href="{% static 'feedback/css/thank_you.css' %}">
+{% endblock %}
+
+{% block page-content %}
+<div class="flex-container">
+    <div class="box">
+        <div class="leaf">😃</div>
+        <h1>Thanks for giving us feedback</h1>
+        <p>Cijenimo tvoje vrijeme i iskreno mišljenje. Tvoj feedback nam pomaže da poboljšamo iskustvo i nastavimo rasti
+            u dobrom smjeru.</p>
+    </div>
+</div>
+{% endblock %}

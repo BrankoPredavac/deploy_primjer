@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block moj-naslov %}Hvala na feedbacku{% endblock %}
+
+{% block css-filovi %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+<link rel="stylesheet" href="{% static 'feedback/css/feedback_form.css' %}">
+{% endblock %}
+
+{% block js-filovi %}
+<script src="{% static 'feedback/js/feedback_form.js' %}" defer></script>
+
+{% endblock %}
+
+{% block page-content %}
+<div class="wrap">
+    <div class="card">
+        <h1><span class="flower">😎</span>Podijeli svoj feedback</h1>
+        <p class="subtitle">Tvoje mišljenje nam pomaže da rastemo prirodno, pažljivo i bolje iz dana u dan.</p>
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="error-text">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            <div class="grid">
+                <div class="field">
+                    <label for="{{ form.name.id_for_label }}">Ime <span class="required">*</span></label>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                    <div class="error-text">{{ form.name.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="field">
+                    <div class="section-label">Ocjena zvjezdicama</div>
+                    <div class="stars-box">
+                        <div class="stars" id="stars" aria-label="Odabir ocjene"></div>
+                        <div class="rating-row">
+                            <div class="rating-pill">Ocjena: <span id="ratingText">3</span></div>
+                        </div>
+                        {{ form.rating }}
+                    </div>
+                    {% if form.rating.errors %}
+                    <div class="error-text">{{ form.rating.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div id="lowRatingFields" class="conditional hidden">
+                    <div class="field">
+                        <label for="{{ form.comment.id_for_label }}">Komentar</label>
+                        {{ form.comment }}
+                        {% if form.comment.errors %}
+                        <div class="error-text">{{ form.comment.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.attachments.id_for_label }}">Dodaj PDF ili slike</label>
+                        {{ form.attachments }}
+                        <div class="hint">Do 5 fileova, npr. PDF, JPG, PNG, WEBP.</div>
+                        {% if form.attachments.errors %}
+                        <div class="error-text">{{ form.attachments.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.email.id_for_label }}">Email</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                        <div class="error-text">{{ form.email.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.phone.id_for_label }}">Telefon</label>
+                        {{ form.phone }}
+                        {% if form.phone.errors %}
+                        <div class="error-text">{{ form.phone.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div id="fiveStarFields" class="conditional hidden">
+                    <div class="field">
+                        <label for="{{ form.loved_most.id_for_label }}">Što ti se posebno svidjelo?</label>
+                        {{ form.loved_most }}
+                        {% if form.loved_most.errors %}
+                        <div class="error-text">{{ form.loved_most.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" class="submit-btn">Pošalji feedback</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
