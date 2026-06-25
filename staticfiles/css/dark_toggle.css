@@ -1,0 +1,98 @@
+:root {
+  --header-bg: #2f6480;
+  --header-text: #5c5b5b;
+  --icon-color: #ecf1f4;
+
+  --page-bg: #f5f7fa;
+  --page-text: #1d2731;
+}
+
+html[data-theme="dark"] {
+  --header-bg: #1f2a33;
+  --header-text: #8ec5ff;
+  --icon-color: #f3f4f6;
+
+  --page-bg: #0f1419;
+  --page-text: #e8edf2;
+  --surface:  #8685859d;
+  --surface-2: #b2b2b3;
+  --muted: #e8edf2;
+  --header-text:  #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--page-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.topbar {
+  height: 52px;
+  padding: 0 12px;
+  background: var(--header-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  color: var(--header-text);
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--icon-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.84);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.icon-sun,
+.icon-moon {
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+.theme-toggle[data-mode="auto"] .icon-auto,
+.theme-toggle[data-mode="light"] .icon-sun,
+.theme-toggle[data-mode="dark"] .icon-moon {
+  opacity: 1;
+  transform: scale(1);
+}

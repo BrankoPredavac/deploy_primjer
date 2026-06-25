@@ -68,16 +68,16 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "corsheaders",
-    "csp",
+    # "corsheaders",
+    # "csp",
     "glavna_stranica",
     "feedback",
 ]
 
 MIDDLEWARE = [
-    "corsheaders.middleware.CorsMiddleware",
+    # "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
-    "csp.middleware.CSPMiddleware",
+    # "csp.middleware.CSPMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -158,30 +158,32 @@ STATICFILES_DIRS = [
     f"{BASE_DIR}/static"
 ]
 
+STATIC_ROOT = f"{BASE_DIR}/staticfiles"
+
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 # CORS
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5000",
-    # "https://x.com",
-]
+# CORS_ALLOWED_ORIGINS = [
+#     "http://localhost:5000",
+#     # "https://x.com",
+# ]
 
 # CSP
-SECURE_CSP = {
-    "default-src": ["'self'"],
-    "connect-src": ["'self'"],
-    "style-src": ["'self'"],
-    "script-src": ["'self'"],
-    "img-src": ["'self'"],
-}
+# SECURE_CSP = {
+#     "default-src": ["'self'"],
+#     "connect-src": ["'self'"],
+#     "style-src": ["'self'"],
+#     "script-src": ["'self'"],
+#     "img-src": ["'self'"],
+# }
 
 # u sekunda
 # SECURE_HSTS_SECONDS = 31536000
-SECURE_HSTS_SECONDS = 200
+# SECURE_HSTS_SECONDS = 200
 
-SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+# SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 
 # preload znači da vlasnik sajta kaže: “moj domen je
 # spreman da bude unaprijed upisan u browserovu HSTS listu.”
